@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beard & Co Barber Shop – Flamengo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8CC7A;
+            --gold-dark: #8C6E2F;
+            --bg: #0D0D0D;
+            --bg2: #141414;
+            --bg3: #1A1A1A;
+            --bg4: #222222;
+            --text: #F0EBE0;
+            --muted: #8A8070;
+            --border: rgba(201, 168, 76, 0.18);
+            --sh-sm: 0 1px 2px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+            --sh-md: 0 2px 4px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35), 0 24px 48px rgba(0, 0, 0, 0.20);
+            --sh-lg: 0 4px 8px rgba(0, 0, 0, 0.60), 0 16px 40px rgba(0, 0, 0, 0.40), 0 48px 80px rgba(0, 0, 0, 0.25);
+            --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.5
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.974);
+            transition: opacity .85s var(--ease), transform .85s var(--ease);
+            will-change: transform, opacity
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0) scale(1)
+        }
+
+        .d1 {
+            transition-delay: .10s
+        }
+
+        .d2 {
+            transition-delay: .20s
+        }
+
+        .d3 {
+            transition-delay: .30s
+        }
+
+        .d4 {
+            transition-delay: .42s
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 1.4rem 6vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background .4s, box-shadow .4s, backdrop-filter .4s
+        }
+
+        nav.scrolled {
+            background: rgba(13, 13, 13, 0.82);
+            backdrop-filter: blur(18px) saturate(1.4);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            box-shadow: 0 1px 0 var(--border), 0 4px 32px rgba(0, 0, 0, .5)
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.55rem;
+            letter-spacing: .12em;
+            color: var(--gold);
+            text-decoration: none
+        }
+
+        .logo span {
+            color: rgba(240, 235, 224, .5)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .8rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            transition: color .25s
+        }
+
+        .nav-links a:hover {
+            color: var(--gold)
+        }
+
+        .nav-cta {
+            border: 1px solid rgba(201, 168, 76, .5);
+            color: var(--gold) !important;
+            padding: .45rem 1.3rem;
+            border-radius: 2px;
+            transition: background .25s, color .25s, box-shadow .25s !important
+        }
+
+        .nav-cta:hover {
+            background: var(--gold) !important;
+            color: var(--bg) !important;
+            box-shadow: 0 0 20px rgba(201, 168, 76, .25) !important
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg);
+            padding: .9rem 2.2rem;
+            border: none;
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .82rem;
+            font-weight: 500;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: var(--sh-sm);
+            transition: background .25s, transform .3s var(--ease), box-shadow .3s var(--ease);
+            will-change: transform
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: var(--sh-md), 0 0 30px rgba(201, 168, 76, .15)
+        }
+
+        .btn-primary:active {
+            transform: translateY(0)
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            background: transparent;
+            color: var(--text);
+            padding: .9rem 2.2rem;
+            border: 1px solid rgba(240, 235, 224, .18);
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .82rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color .25s, color .25s, transform .3s var(--ease)
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-1px)
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 6vw 9vh;
+            position: relative;
+            overflow: hidden
+        }
+
+        .px-far,
+        .px-mid,
+        .px-close {
+            will-change: transform
+        }
+
+        .hero-ambient {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 65% 55% at 68% 35%, rgba(201, 168, 76, .055) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 18% 75%, rgba(201, 168, 76, .035) 0%, transparent 65%)
+        }
+
+        .hero-vline {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 59%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent 0%, rgba(201, 168, 76, .22) 25%, rgba(201, 168, 76, .22) 75%, transparent 100%)
+        }
+
+        .hero-stats-card {
+            position: absolute;
+            right: 7vw;
+            bottom: 10vh;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            background: rgba(20, 20, 20, .65);
+            backdrop-filter: blur(24px) saturate(1.3);
+            -webkit-backdrop-filter: blur(24px) saturate(1.3);
+            border: 1px solid rgba(201, 168, 76, .14);
+            border-radius: 6px;
+            padding: 2rem 2.2rem;
+            box-shadow: var(--sh-lg);
+            text-align: right;
+            transform: perspective(900px) rotateY(-3deg) rotateX(1deg);
+            transition: transform .6s var(--ease), box-shadow .6s var(--ease)
+        }
+
+        .hero-stats-card:hover {
+            transform: perspective(900px) rotateY(-1deg) rotateX(.5deg) translateY(-4px);
+            box-shadow: var(--sh-lg), 0 0 60px rgba(201, 168, 76, .07)
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            line-height: 1;
+            letter-spacing: .05em
+        }
+
+        .stat-label {
+            font-size: .68rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: .2rem
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            border: 1px solid var(--border);
+            background: rgba(201, 168, 76, .05);
+            padding: .4rem 1rem;
+            border-radius: 100px;
+            font-size: .77rem;
+            letter-spacing: .1em;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+            width: fit-content;
+            box-shadow: var(--sh-sm)
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .35;
+                transform: scale(.75)
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(3.8rem, 10vw, 9rem);
+            line-height: .91;
+            letter-spacing: -.025em;
+            margin-bottom: 2rem
+        }
+
+        h1 .accent {
+            color: var(--gold);
+            font-style: italic
+        }
+
+        h1 .outline {
+            display: block;
+            -webkit-text-stroke: 1px rgba(240, 235, 224, .2);
+            color: transparent
+        }
+
+        .hero-sub {
+            font-size: .93rem;
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 390px;
+            margin-bottom: 2.8rem;
+            letter-spacing: .025em
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        /* MARQUEE */
+        .marquee-wrap {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            padding: .9rem 0;
+            background: var(--bg2);
+            box-shadow: inset 0 1px 0 rgba(0, 0, 0, .4), inset 0 -1px 0 rgba(0, 0, 0, .4)
+        }
+
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 0 2.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: .95rem;
+            letter-spacing: .15em;
+            color: var(--muted)
+        }
+
+        .dot {
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* SHARED */
+        section {
+            position: relative;
+            z-index: 1
+        }
+
+        .section-label {
+            font-size: .68rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem
+        }
+
+        .section-label::before {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+            flex-shrink: 0
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+            line-height: 1.05;
+            letter-spacing: -.02em
+        }
+
+        /* ABOUT */
+        #about {
+            padding: 9rem 6vw;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            background: var(--bg2)
+        }
+
+        .about-mockup-wrap {
+            position: relative
+        }
+
+        .about-frame {
+            border: 1px solid rgba(201, 168, 76, .15);
+            border-radius: 6px;
+            aspect-ratio: 4/5;
+            background: var(--bg3);
+            overflow: hidden;
+            position: relative;
+            transform: perspective(1000px) rotateY(4deg) rotateX(-1.5deg);
+            box-shadow: var(--sh-lg);
+            transition: transform .7s var(--ease), box-shadow .7s var(--ease)
+        }
+
+        .about-frame:hover {
+            transform: perspective(1000px) rotateY(1.5deg) rotateX(-.5deg) translateY(-6px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, .65), 0 20px 50px rgba(0, 0, 0, .45), 0 60px 100px rgba(0, 0, 0, .28), 0 0 60px rgba(201, 168, 76, .06)
+        }
+
+        .about-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(201, 168, 76, .04), transparent), radial-gradient(ellipse 50% 60% at 80% 80%, rgba(201, 168, 76, .025), transparent)
+        }
+
+        .frame-lines {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none
+        }
+
+        .frame-lines span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(201, 168, 76, .06)
+        }
+
+        .frame-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem
+        }
+
+        .frame-scissors {
+            width: 90px;
+            height: 90px;
+            opacity: .22;
+            filter: drop-shadow(0 4px 12px rgba(201, 168, 76, .3))
+        }
+
+        .frame-wordmark {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: .85rem;
+            letter-spacing: .35em;
+            color: rgba(201, 168, 76, .3)
+        }
+
+        .about-badge-float {
+            position: absolute;
+            bottom: -1.8rem;
+            right: -1.8rem;
+            background: var(--gold);
+            color: var(--bg);
+            border-radius: 4px;
+            padding: 1.4rem 1.6rem;
+            text-align: center;
+            box-shadow: var(--sh-md);
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease)
+        }
+
+        .about-mockup-wrap:hover .about-badge-float {
+            transform: translateY(-3px);
+            box-shadow: var(--sh-lg)
+        }
+
+        .about-badge-float .big {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.4rem;
+            line-height: 1
+        }
+
+        .about-badge-float .sm {
+            font-size: .6rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-top: .3rem
+        }
+
+        .about-content {
+            padding-left: 1.5rem
+        }
+
+        .about-content h2 {
+            margin-bottom: 1.5rem
+        }
+
+        .about-content p {
+            color: var(--muted);
+            line-height: 1.85;
+            margin-bottom: 1.4rem;
+            font-size: .93rem
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            border: 1px solid var(--border);
+            padding: .45rem .9rem;
+            border-radius: 100px;
+            font-size: .73rem;
+            color: var(--muted);
+            letter-spacing: .05em;
+            margin-top: .6rem;
+            margin-right: .4rem;
+            transition: border-color .25s, box-shadow .25s
+        }
+
+        .pill:hover {
+            border-color: rgba(201, 168, 76, .4);
+            box-shadow: var(--sh-sm)
+        }
+
+        .rainbow {
+            width: 15px;
+            height: 9px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #e40303 0%, #ff8c00 20%, #ffed00 40%, #008026 60%, #004dff 80%, #750787 100%)
+        }
+
+        /* SERVICES */
+        #services {
+            padding: 9rem 6vw;
+            background: var(--bg)
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            gap: 2rem
+        }
+
+        .services-header p {
+            color: var(--muted);
+            max-width: 300px;
+            font-size: .88rem;
+            line-height: 1.75
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: rgba(201, 168, 76, .08);
+            border: 1px solid rgba(201, 168, 76, .1);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--sh-md)
+        }
+
+        .service-card {
+            background: var(--bg2);
+            padding: 2.4rem;
+            position: relative;
+            cursor: default;
+            transition: background .35s, transform .45s var(--ease), box-shadow .45s var(--ease);
+            will-change: transform
+        }
+
+        .service-card:hover {
+            background: var(--bg3);
+            z-index: 2;
+            box-shadow: var(--sh-md)
+        }
+
+        .service-card:hover .svc-arrow {
+            opacity: 1;
+            transform: translate(0, 0)
+        }
+
+        .service-card:hover .svc-num {
+            color: rgba(201, 168, 76, .3)
+        }
+
+        .svc-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: rgba(201, 168, 76, .1);
+            line-height: 1;
+            margin-bottom: 1.4rem;
+            transition: color .35s
+        }
+
+        .svc-icon {
+            width: 36px;
+            height: 36px;
+            margin-bottom: 1.4rem;
+            color: var(--gold)
+        }
+
+        .svc-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: .7rem;
+            letter-spacing: -.01em
+        }
+
+        .svc-desc {
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.72
+        }
+
+        .svc-arrow {
+            position: absolute;
+            top: 1.8rem;
+            right: 1.8rem;
+            color: var(--gold);
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translate(-5px, 5px);
+            transition: opacity .3s, transform .3s var(--ease)
+        }
+
+        /* REVIEWS */
+        #reviews {
+            padding: 9rem 6vw;
+            background: var(--bg2);
+            overflow: hidden
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem
+        }
+
+        .rating-display {
+            text-align: right
+        }
+
+        .rating-big {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--gold);
+            line-height: 1
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: .95rem;
+            letter-spacing: .12em
+        }
+
+        .rating-count {
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .1em;
+            margin-top: .3rem
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem
+        }
+
+        .review-card {
+            background: var(--bg3);
+            border: 1px solid rgba(201, 168, 76, .1);
+            border-radius: 6px;
+            padding: 1.8rem;
+            box-shadow: var(--sh-sm);
+            transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .35s;
+            will-change: transform
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sh-md);
+            border-color: rgba(201, 168, 76, .28)
+        }
+
+        .review-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            line-height: .5;
+            margin-bottom: 1.1rem;
+            opacity: .4
+        }
+
+        .review-text {
+            font-size: .88rem;
+            line-height: 1.75;
+            color: var(--text);
+            margin-bottom: 1.4rem;
+            font-style: italic
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: .8rem
+        }
+
+        .review-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg4);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .72rem;
+            color: var(--gold);
+            font-weight: 500;
+            flex-shrink: 0
+        }
+
+        .review-name {
+            font-size: .83rem;
+            font-weight: 500
+        }
+
+        .review-stars {
+            font-size: .68rem;
+            color: var(--gold)
+        }
+
+        /* UNITS */
+        #units {
+            padding: 9rem 6vw;
+            background: var(--bg)
+        }
+
+        .units-header {
+            margin-bottom: 3rem
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.4rem
+        }
+
+        .unit-card {
+            border: 1px solid rgba(201, 168, 76, .1);
+            border-radius: 6px;
+            padding: 2.4rem;
+            background: var(--bg2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh-sm);
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .35s;
+            will-change: transform
+        }
+
+        .unit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .45s var(--ease)
+        }
+
+        .unit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sh-md), 0 0 40px rgba(201, 168, 76, .04);
+            border-color: rgba(201, 168, 76, .28)
+        }
+
+        .unit-card:hover::before {
+            transform: scaleX(1)
+        }
+
+        .unit-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: rgba(201, 168, 76, .07);
+            line-height: 1;
+            position: absolute;
+            top: 1.3rem;
+            right: 1.5rem;
+            transition: color .35s
+        }
+
+        .unit-card:hover .unit-num {
+            color: rgba(201, 168, 76, .13)
+        }
+
+        .unit-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--gold-light)
+        }
+
+        .unit-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            margin-bottom: .75rem;
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.55
+        }
+
+        .unit-detail .ico {
+            color: var(--gold);
+            flex-shrink: 0;
+            margin-top: 1px
+        }
+
+        /* PARTNERS */
+        #partners {
+            padding: 9rem 6vw;
+            background: var(--bg2)
+        }
+
+        .partner-banner {
+            border: 1px solid rgba(201, 168, 76, .14);
+            border-radius: 8px;
+            padding: 3.5rem 4rem;
+            background: var(--bg3);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh-lg);
+            transform: perspective(1200px) rotateX(.8deg);
+            transition: transform .6s var(--ease), box-shadow .6s var(--ease)
+        }
+
+        .partner-banner:hover {
+            transform: perspective(1200px) rotateX(0deg) translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, .6), 0 24px 60px rgba(0, 0, 0, .45), 0 0 60px rgba(201, 168, 76, .055)
+        }
+
+        .partner-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(201, 168, 76, .04), transparent)
+        }
+
+        .partner-banner h2 {
+            margin-bottom: .9rem
+        }
+
+        .partner-banner>div>p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.8;
+            max-width: 480px;
+            margin-top: .9rem
+        }
+
+        .partner-details {
+            list-style: none;
+            margin-top: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            gap: .55rem
+        }
+
+        .partner-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: .7rem;
+            font-size: .83rem;
+            color: var(--muted)
+        }
+
+        .partner-details li::before {
+            content: '—';
+            color: var(--gold);
+            flex-shrink: 0
+        }
+
+        .partner-cta-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: .9rem;
+            align-items: flex-end;
+            flex-shrink: 0
+        }
+
+        /* CONTACT */
+        #contact {
+            padding: 9rem 6vw;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+            background: var(--bg)
+        }
+
+        .contact-info h2 {
+            margin-bottom: 1.4rem
+        }
+
+        .contact-info>p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.8;
+            margin-bottom: 2.4rem
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start
+        }
+
+        .ci-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+            box-shadow: var(--sh-sm);
+            transition: box-shadow .3s, transform .3s var(--ease)
+        }
+
+        .contact-item:hover .ci-icon {
+            transform: translateY(-2px);
+            box-shadow: var(--sh-md)
+        }
+
+        .ci-label {
+            font-size: .67rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: .3rem
+        }
+
+        .ci-value {
+            font-size: .88rem;
+            color: var(--text);
+            line-height: 1.55
+        }
+
+        .ci-value a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: opacity .2s
+        }
+
+        .ci-value a:hover {
+            opacity: .75
+        }
+
+        .hours-table {
+            margin-top: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--sh-sm)
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: .75rem 1.1rem;
+            font-size: .83rem;
+            border-bottom: 1px solid rgba(201, 168, 76, .07);
+            transition: background .2s
+        }
+
+        .hours-row:last-child {
+            border-bottom: none
+        }
+
+        .hours-row:hover {
+            background: rgba(201, 168, 76, .04)
+        }
+
+        .hours-row .day {
+            color: var(--muted)
+        }
+
+        .hours-row.today {
+            background: rgba(201, 168, 76, .06)
+        }
+
+        .hours-row.today .day {
+            color: var(--gold)
+        }
+
+        .contact-map {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: var(--sh-lg);
+            transition: transform .55s var(--ease), box-shadow .55s var(--ease)
+        }
+
+        .contact-map:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, .6), 0 28px 56px rgba(0, 0, 0, .45), 0 0 60px rgba(201, 168, 76, .04)
+        }
+
+        .map-embed {
+            width: 100%;
+            height: 300px;
+            border: none;
+            display: block
+        }
+
+        .map-overlay {
+            padding: 1.3rem;
+            background: var(--bg2);
+            border-top: 1px solid var(--border)
+        }
+
+        .map-address {
+            font-size: .83rem;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .map-address a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: .78rem;
+            letter-spacing: .04em
+        }
+
+        .map-cta {
+            padding: 1.4rem;
+            background: var(--bg3);
+            border-top: 1px solid var(--border)
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.8rem 6vw;
+            background: var(--bg2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: .12em;
+            color: var(--gold);
+            text-decoration: none
+        }
+
+        .footer-logo span {
+            color: rgba(240, 235, 224, .35)
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none
+        }
+
+        .footer-links a {
+            font-size: .72rem;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            transition: color .2s
+        }
+
+        .footer-links a:hover {
+            color: var(--gold)
+        }
+
+        .footer-copy {
+            font-size: .7rem;
+            color: var(--muted);
+            opacity: .55
+        }
+
+        @media(max-width:900px) {
+
+            #about,
+            #contact {
+                grid-template-columns: 1fr;
+                gap: 3rem
+            }
+
+            .about-content {
+                padding-left: 0
+            }
+
+            .about-frame {
+                transform: none
+            }
+
+            .services-grid,
+            .reviews-grid,
+            .units-grid {
+                grid-template-columns: 1fr
+            }
+
+            .services-header,
+            .reviews-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem
+            }
+
+            .rating-display {
+                text-align: left
+            }
+
+            h1 {
+                font-size: clamp(3rem, 13vw, 5rem)
+            }
+
+            .hero-stats-card,
+            .hero-vline {
+                display: none
+            }
+
+            .partner-banner {
+                grid-template-columns: 1fr
+            }
+
+            .partner-cta-wrap {
+                align-items: flex-start
+            }
+
+            .nav-links {
+                display: none
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: 1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="nav">
+        <a href="#hero" class="logo">Beard <span>&</span> Co</a>
+        <ul class="nav-links">
+            <li><a href="#about">A Casa</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#reviews">Avaliações</a></li>
+            <li><a href="#units">Unidades</a></li>
+            <li><a href="#contact" class="nav-cta">Agendar</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-ambient px-far"></div>
+        <div class="hero-vline px-far"></div>
+
+        <div class="hero-stats-card px-mid">
+            <div>
+                <div class="stat-num">4,7</div>
+                <div class="stat-label">★ Google</div>
+            </div>
+            <div>
+                <div class="stat-num">371</div>
+                <div class="stat-label">Avaliações</div>
+            </div>
+            <div>
+                <div class="stat-num">3</div>
+                <div class="stat-label">Unidades</div>
+            </div>
+        </div>
+
+        <div class="px-close" style="position:relative;z-index:2">
+            <div class="hero-badge">Aberto hoje · Fecha 20:00</div>
+            <h1>
+                <span>O melhor</span><br>
+                <span class="accent">corte</span><br>
+                <span class="outline">da Zona Sul</span>
+            </h1>
+            <p class="hero-sub">Barbearia premium no coração do Flamengo, Rio de Janeiro.<br>Tradição, estilo e um
+                espaço feito para você.</p>
+            <div class="hero-actions">
+                <a href="https://beardandco.com.br" target="_blank" class="btn-primary">Agendar Agora</a>
+                <a href="#about" class="btn-ghost">Conhecer a Casa</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-wrap">
+        <div class="marquee-track">
+            <span class="marquee-item"><span class="dot"></span>Corte na Tesoura</span>
+            <span class="marquee-item"><span class="dot"></span>Barba Completa</span>
+            <span class="marquee-item"><span class="dot"></span>Cabelos Crespos &amp; Cacheados</span>
+            <span class="marquee-item"><span class="dot"></span>Flamengo · Largo do Machado · Botafogo</span>
+            <span class="marquee-item"><span class="dot"></span>LGBTQ+ Friendly</span>
+            <span class="marquee-item"><span class="dot"></span>Corte na Máquina</span>
+            <span class="marquee-item"><span class="dot"></span>Ambiente Premium</span>
+            <span class="marquee-item"><span class="dot"></span>Corte na Tesoura</span>
+            <span class="marquee-item"><span class="dot"></span>Barba Completa</span>
+            <span class="marquee-item"><span class="dot"></span>Cabelos Crespos &amp; Cacheados</span>
+            <span class="marquee-item"><span class="dot"></span>Flamengo · Largo do Machado · Botafogo</span>
+            <span class="marquee-item"><span class="dot"></span>LGBTQ+ Friendly</span>
+            <span class="marquee-item"><span class="dot"></span>Corte na Máquina</span>
+            <span class="marquee-item"><span class="dot"></span>Ambiente Premium</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="about-mockup-wrap reveal">
+            <div class="about-frame">
+                <div class="frame-lines">
+                    <span style="top:18%"></span><span style="top:34%"></span>
+                    <span style="top:50%"></span><span style="top:66%"></span><span style="top:82%"></span>
+                </div>
+                <div class="frame-inner">
+                    <svg class="frame-scissors" viewBox="0 0 100 100" fill="none">
+                        <circle cx="24" cy="24" r="13" stroke="#C9A84C" stroke-width="1.5" />
+                        <circle cx="24" cy="76" r="13" stroke="#C9A84C" stroke-width="1.5" />
+                        <circle cx="24" cy="24" r="5" fill="#C9A84C" opacity="0.4" />
+                        <circle cx="24" cy="76" r="5" fill="#C9A84C" opacity="0.4" />
+                        <line x1="35" y1="29" x2="86" y2="71" stroke="#C9A84C" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <line x1="35" y1="71" x2="86" y2="29" stroke="#C9A84C" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <div class="frame-wordmark">BEARD &amp; CO · FLAMENGO</div>
+                </div>
+            </div>
+            <div class="about-badge-float">
+                <div class="big">2017</div>
+                <div class="sm">Fundada em</div>
+            </div>
+        </div>
+
+        <div class="about-content reveal d2">
+            <div class="section-label">A Nossa Casa</div>
+            <h2>Referência em<br><em style="color:var(--gold)">estilo e técnica</em><br>no Rio</h2>
+            <p style="margin-top:1.5rem">A Beard &amp; Co nasceu com uma missão simples: oferecer um corte impecável num
+                ambiente que respeita e acolhe cada cliente. Hoje somos referência na Zona Sul do Rio, com 3 unidades em
+                operação e uma equipe apaixonada pelo ofício.</p>
+            <p>Seja para o corte semanal, uma barba bem feita ou um penteado especial para cabelos crespos e cacheados,
+                aqui você encontra técnica de ponta e um espaço onde se sentir em casa.</p>
+            <div>
+                <span class="pill"><span class="rainbow"></span>Empresa que acolhe a comunidade LGBTQ+</span>
+                <span class="pill"><span style="color:var(--gold)">♀</span>Empresa de empreendedoras</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="services-header reveal">
+            <div>
+                <div class="section-label">O Que Fazemos</div>
+                <h2>Serviços<br>de excelência</h2>
+            </div>
+            <p>Cada cliente merece atenção total. Nossos barbeiros são treinados para entregar o melhor em cada visita.
+            </p>
+        </div>
+        <div class="services-grid reveal d1">
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">01</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <path d="M20 8C14 8 10 12 10 18c0 6 4 12 10 14 6-2 10-8 10-14 0-6-4-10-10-10Z" stroke="currentColor"
+                        stroke-width="1.5" />
+                    <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="1"
+                        stroke-dasharray="2 2" />
+                </svg>
+                <div class="svc-name">Corte de Cabelo</div>
+                <div class="svc-desc">Tesoura ou máquina, com acabamento perfeito. Especialidade em cabelos crespos e
+                    cacheados.</div>
+            </div>
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">02</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <path d="M10 16c0-6 4-9 10-9s10 3 10 9v8c-2 4-6 8-10 8s-8-4-10-8Z" stroke="currentColor"
+                        stroke-width="1.5" />
+                    <line x1="14" y1="16" x2="26" y2="16" stroke="currentColor" stroke-width="1"
+                        stroke-linecap="round" />
+                </svg>
+                <div class="svc-name">Barba Completa</div>
+                <div class="svc-desc">Modelagem, alinhamento e acabamento com navalha. Técnica que revela a melhor
+                    versão da sua barba.</div>
+            </div>
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">03</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="14" r="8" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M12 14c0 10 8 18 8 18s8-8 8-18" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <div class="svc-name">Crespos &amp; Cacheados</div>
+                <div class="svc-desc">Referência no Rio para quem tem cabelo crespo ou cacheado. Técnica especializada e
+                    produtos certos.</div>
+            </div>
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">04</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <rect x="10" y="10" width="20" height="20" rx="2" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="10" y1="18" x2="30" y2="18" stroke="currentColor" stroke-width="1" />
+                    <line x1="20" y1="10" x2="20" y2="30" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <div class="svc-name">Degradê &amp; Fade</div>
+                <div class="svc-desc">Degradê preciso do low fade ao high fade. Transições suaves que valorizam qualquer
+                    rosto.</div>
+            </div>
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">05</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <path d="M8 20c0-7 5-12 12-12s12 5 12 12" stroke="currentColor" stroke-width="1.5" />
+                    <line x1="14" y1="28" x2="26" y2="28" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <circle cx="20" cy="24" r="4" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <div class="svc-name">Sobrancelha</div>
+                <div class="svc-desc">Design de sobrancelha masculina para um visual completo e bem cuidado.</div>
+            </div>
+            <div class="service-card">
+                <div class="svc-arrow">↗</div>
+                <div class="svc-num">06</div>
+                <svg class="svc-icon" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M14 16l6-4 6 4v8l-6 4-6-4Z" stroke="currentColor" stroke-width="1" />
+                </svg>
+                <div class="svc-name">Combo Completo</div>
+                <div class="svc-desc">Corte + barba + sobrancelha. O pacote completo para sair renovado do jeito que
+                    você merece.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="reviews-header reveal">
+            <div>
+                <div class="section-label">O Que Dizem</div>
+                <h2>Avaliações<br>reais</h2>
+            </div>
+            <div class="rating-display">
+                <div class="rating-big">4,7</div>
+                <div class="stars">★★★★★</div>
+                <div class="rating-count">371 avaliações no Google</div>
+            </div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card reveal d1">
+                <div class="review-quote">"</div>
+                <p class="review-text">Música boa, sala de espera com livros e televisão. Ambiente acolhedor e barbeiros
+                    muito atenciosos. Saí mais do que satisfeito.</p>
+                <div class="review-meta">
+                    <div class="review-avatar">CF</div>
+                    <div>
+                        <div class="review-name">Carlos F.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal d2">
+                <div class="review-quote">"</div>
+                <p class="review-text">Lugar extremamente especial pra gente como eu e meu filho cortar o cabelo. Nos
+                    sentimos acolhidos desde a primeira visita. Recomendo demais!</p>
+                <div class="review-meta">
+                    <div class="review-avatar">AM</div>
+                    <div>
+                        <div class="review-name">Ana M.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card reveal d3">
+                <div class="review-quote">"</div>
+                <p class="review-text">É uma referência em cortes para a galera de cabelos cacheados do tipo crespo.
+                    Finalmente um lugar que entende o meu cabelo de verdade!</p>
+                <div class="review-meta">
+                    <div class="review-avatar">RB</div>
+                    <div>
+                        <div class="review-name">Rafael B.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="units">
+        <div class="units-header reveal">
+            <div class="section-label">Onde Estamos</div>
+            <h2>3 unidades<br>na Zona Sul</h2>
+        </div>
+        <div class="units-grid">
+            <div class="unit-card reveal d1">
+                <div class="unit-num">01</div>
+                <div class="unit-name">Flamengo</div>
+                <div class="unit-detail"><span class="ico">📍</span><span>R. Sen. Vergueiro, 93 – loja 6<br>Flamengo,
+                        Rio de Janeiro – RJ<br>22230-000</span></div>
+                <div class="unit-detail"><span class="ico">📞</span><span><a href="tel:+552134967913"
+                            style="color:var(--gold);text-decoration:none">(21) 3496-7913</a></span></div>
+                <div class="unit-detail"><span class="ico">🕐</span><span>Seg–Sex: 9h–20h · Sáb: 9h–18h · Dom:
+                        10h–17h</span></div>
+            </div>
+            <div class="unit-card reveal d2">
+                <div class="unit-num">02</div>
+                <div class="unit-name">Largo do Machado</div>
+                <div class="unit-detail"><span class="ico">📍</span><span>Largo do Machado<br>Rio de Janeiro – RJ</span>
+                </div>
+                <div class="unit-detail"><span class="ico">🌐</span><span><a href="https://beardandco.com.br"
+                            target="_blank" style="color:var(--gold);text-decoration:none">beardandco.com.br</a></span>
+                </div>
+                <div class="unit-detail"><span class="ico">🕐</span><span>Seg–Sex: 9h–20h · Sáb: 9h–18h · Dom:
+                        10h–17h</span></div>
+            </div>
+            <div class="unit-card reveal d3">
+                <div class="unit-num">03</div>
+                <div class="unit-name">Botafogo</div>
+                <div class="unit-detail"><span class="ico">📍</span><span>Botafogo<br>Rio de Janeiro – RJ</span></div>
+                <div class="unit-detail"><span class="ico">🌐</span><span><a href="https://beardandco.com.br"
+                            target="_blank" style="color:var(--gold);text-decoration:none">beardandco.com.br</a></span>
+                </div>
+                <div class="unit-detail"><span class="ico">🕐</span><span>Seg–Sex: 9h–20h · Sáb: 9h–18h · Dom:
+                        10h–17h</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners">
+        <div class="partner-banner reveal">
+            <div>
+                <div class="section-label">Trabalhe Conosco</div>
+                <h2>Seja um<br><em style="color:var(--gold)">barbeiro parceiro</em></h2>
+                <p>A Beard &amp; Co está ampliando o time e busca barbeiros parceiros para atuação na Zona Sul do Rio.
+                    Estrutura, movimento real e padrão profissional.</p>
+                <ul class="partner-details">
+                    <li>Fluxo constante de clientes e agenda organizada</li>
+                    <li>Estrutura profissional completa e marca consolidada</li>
+                    <li>Parceria profissional – Lei do Salão Parceiro</li>
+                    <li>Ganhos por produção, início imediato</li>
+                    <li>3 unidades: Flamengo, Largo do Machado e Botafogo</li>
+                </ul>
+            </div>
+            <div class="partner-cta-wrap">
+                <a href="https://forms.gle/Mu1UbjX9NTVhPgcs5" target="_blank" class="btn-primary">Preencher
+                    Formulário</a>
+                <span style="font-size:.72rem;color:var(--muted);text-align:right">Resposta em até 48h</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-info reveal">
+            <div class="section-label">Fale Conosco</div>
+            <h2>Agende sua<br>visita</h2>
+            <p style="margin-top:1.4rem">Faça seu agendamento online pelo site ou entre em contato direto. Estamos
+                esperando por você.</p>
+            <div class="contact-items">
+                <div class="contact-item">
+                    <div class="ci-icon">📍</div>
+                    <div>
+                        <div class="ci-label">Endereço</div>
+                        <div class="ci-value">R. Sen. Vergueiro, 93 – loja 6<br>Flamengo, Rio de Janeiro – RJ, 22230-000
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">📞</div>
+                    <div>
+                        <div class="ci-label">Telefone</div>
+                        <div class="ci-value"><a href="tel:+552134967913">(21) 3496-7913</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="ci-icon">🌐</div>
+                    <div>
+                        <div class="ci-label">Site</div>
+                        <div class="ci-value"><a href="https://beardandco.com.br" target="_blank">beardandco.com.br</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hours-table">
+                <div class="hours-row today"><span class="day">Segunda-feira</span><span>09:00 – 20:00</span></div>
+                <div class="hours-row"><span class="day">Terça a Sexta</span><span>09:00 – 20:00</span></div>
+                <div class="hours-row"><span class="day">Sábado</span><span>09:00 – 18:00</span></div>
+                <div class="hours-row"><span class="day">Domingo</span><span>10:00 – 17:00</span></div>
+            </div>
+        </div>
+
+        <div class="contact-map reveal d2">
+            <iframe class="map-embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.271!2d-43.17655!3d-22.9296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9bde2732d35f2d%3A0x44b0534c9a4aa4!2sBeard%20%26%20Co%20Barber%20Shop!5e0!3m2!1spt-BR!2sbr!4v1"
+                allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                title="Mapa Beard & Co Flamengo">
+            </iframe>
+            <div class="map-overlay">
+                <div class="map-address">R. Sen. Vergueiro, 93 – loja 6 · Flamengo, RJ<br>
+                    <a href="https://maps.google.com/?q=Beard+%26+Co+Barber+Shop+Flamengo" target="_blank">Abrir no
+                        Google Maps →</a>
+                </div>
+            </div>
+            <div class="map-cta">
+                <a href="https://beardandco.com.br" target="_blank" class="btn-primary"
+                    style="display:block;text-align:center">Agendar Online</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <a href="#hero" class="footer-logo">Beard <span>& Co</span></a>
+        <ul class="footer-links">
+            <li><a href="#about">A Casa</a></li>
+            <li><a href="#services">Serviços</a></li>
+            <li><a href="#units">Unidades</a></li>
+            <li><a href="#partners">Parceiros</a></li>
+            <li><a href="https://beardandco.com.br" target="_blank">Site Oficial</a></li>
+        </ul>
+        <div class="footer-copy">© 2025 Beard &amp; Co Barber Shop · Flamengo, Rio de Janeiro</div>
+    </footer>
+
+    <script>
+        /* NAV */
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+        /* SCROLL REVEAL */
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+        }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        /* PARALLAX — 3 depth layers (far / mid / close)
+           Speeds: 0.25x / 0.12x / 0.05x
+           At 400px scroll: far moves 100px, mid 48px, close 20px
+           Brain reads depth; eyes don't notice motion */
+        const pxFar = document.querySelectorAll('.px-far');
+        const pxMid = document.querySelectorAll('.px-mid');
+        const pxClose = document.querySelectorAll('.px-close');
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const y = window.scrollY;
+                pxFar.forEach(el => el.style.transform = `translateY(${y * 0.25}px)`);
+                pxMid.forEach(el => el.style.transform = `translateY(${y * 0.12}px)`);
+                pxClose.forEach(el => el.style.transform = `translateY(${y * 0.05}px)`);
+                ticking = false;
+            });
+        }, { passive: true });
+
+        /* MICRO TILT on cards — cursor drives ≤1.5° rotation
+           Almost invisible but the brain reads physical depth */
+        document.querySelectorAll('.service-card, .review-card, .unit-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const cx = (e.clientX - r.left) / r.width - 0.5;
+                const cy = (e.clientY - r.top) / r.height - 0.5;
+                card.style.transition = 'transform .08s linear, box-shadow .45s, border-color .35s';
+                card.style.transform = `perspective(700px) rotateX(${cy * -2.5}deg) rotateY(${cx * 2.5}deg) translateY(-4px) scale(1.005)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'transform .6s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow .55s, border-color .35s';
+                card.style.transform = '';
+            });
+        });
+    </script>
+</body>
+
+</html>
